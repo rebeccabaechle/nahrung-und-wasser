@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nahrung und Wasser</title>
+<meta name="claude:search" content="Übungs-App für die 8. Klasse zum Thema Nahrungsbedarf, Wasser und Getränke. Schülerinnen und Schüler lösen gemischte Aufgaben: Multiple Choice, Zuordnen, Lückentexte und Reihenfolgen, und erhalten sofort eine Rückmeldung. Gestaltet wie ein Schulbuch mit hellgrünen und hellblauen Flächen, Kreisen und einer Trinkflasche, die sich füllt. Lernquiz, Lernkontrolle, Hauswirtschaft.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14181c);--ink:light-dark(#1d2830,#e8edf0);--soft:light-dark(#55646f,#a9b6bf);
+--lime:light-dark(#cbd86c,#8a9640);--py:light-dark(#eef1cf,#252a1a);--pb:light-dark(#e1eef7,#16263a);
+--slate:light-dark(#566f82,#8fa8ba);--berry:light-dark(#8c2d54,#e48aae);--pink:light-dark(#efd3de,#4a2636);
+--blue:light-dark(#2a8fca,#5cb8ea);--teal:light-dark(#2c766f,#62b8ae);--rose:light-dark(#d94f6c,#f08099);
+--card:light-dark(#ffffff,#1c2228);--line:light-dark(#566f82,#7f97a8);
+--ok:light-dark(#2f7d3a,#7fd08a);--okbg:light-dark(#e3f3e1,#1d3321);--no:light-dark(#b3261e,#ff9c94);--nobg:light-dark(#fbe4e2,#3a1f1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(16px,4vw) 40px}
+header{position:relative;padding-top:64px}
+.tab{position:absolute;top:0;left:0;background:var(--lime);color:light-dark(#1d2830,#10150a);font-weight:700;font-size:14px;padding:10px 40px 10px max(16px,4vw);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.tab b{font-weight:400;margin-right:10px}
+h1{font-weight:300;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-weight:300;font-size:clamp(18px,2.2vw,21px);color:var(--soft);max-width:60ch;margin:0 0 26px}
+.panel{background:var(--py);border-radius:48px;padding:clamp(20px,4vw,44px)}
+.panel.w{background:var(--pb)}
+h2{font-size:21px;margin:0 0 6px}
+/* Start */
+.circles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px);margin:22px 0 10px}
+.topic{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.ring{width:100%;max-width:220px;aspect-ratio:1;border-radius:50%;border:2px dotted var(--line);padding:9px;transition:transform .15s}
+.topic:hover .ring{transform:scale(1.03)}
+.disc{width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:clamp(15px,2.4vw,21px);line-height:1.2;padding:12%;border:4px solid rgba(255,255,255,.25)}
+.d1{background:var(--slate)}.d2{background:var(--blue)}.d3{background:var(--berry)}
+:root .d1,:root .d2,:root .d3{color:light-dark(#fff,#10161b)}
+.disc svg{width:34%;height:auto;margin-bottom:6px}
+.topic small{font-size:14px;color:var(--soft)}
+/* Quiz */
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.bottle{width:44px;flex:none}
+.prog{flex:1;min-width:140px}
+.prog b{display:block;font-size:18px}
+.prog span{font-size:14px;color:var(--soft)}
+.tool{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 14px;display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.tool svg{width:20px;height:20px}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,3vw,32px);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:4px 12px;border-radius:10px;background:var(--pink);color:var(--berry);margin-bottom:10px}
+.w .tag{background:light-dark(#cfe6f4,#1f3d57);color:light-dark(#1b5f88,#9fd3f3)}
+.hint{font-size:15px;color:var(--soft);margin:0 0 4px}
+.q{font-size:clamp(20px,2.6vw,24px);font-weight:600;line-height:1.3;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;text-align:left;min-height:52px;display:flex;align-items:center;gap:12px}
+.opt i{flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:50%}
+.multi .opt i{border-radius:6px}
+.opt.sel{background:light-dark(#e6edf3,#26313b);border-color:var(--slate)}
+.opt.sel i{background:var(--slate);box-shadow:inset 0 0 0 3px var(--card)}
+.legend{display:grid;gap:6px;margin:0 0 14px}
+.legend div{font-size:15px}
+.legend b{display:inline-block;min-width:32px;text-align:center;background:var(--slate);color:var(--card);border-radius:8px;padding:1px 8px;margin-right:6px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px solid var(--line);border-radius:14px;padding:8px 8px 8px 16px;margin-bottom:8px;background:var(--card);flex-wrap:wrap}
+.srow>span{flex:1 1 180px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-width:52px;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:4px 12px;font-weight:600;font-size:15px}
+.seg button.sel{background:var(--slate);color:var(--card);border-color:var(--slate)}
+.gaptext{font-size:19px;line-height:2.4}
+.blank{display:inline-block;min-width:120px;min-height:40px;vertical-align:middle;border:0;border-bottom:3px solid var(--line);background:light-dark(#f2f5f8,#232b33);border-radius:8px 8px 0 0;padding:2px 10px;font-weight:600;line-height:1.4}
+.blank.act{background:light-dark(#dcebf6,#1f3a52);border-color:var(--blue)}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid light-dark(#d8dfe5,#2d363f)}
+.mrow span{flex:1 1 220px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding:14px;border-radius:16px;border:2px dashed var(--line)}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:600}
+.chip.used{opacity:.25;pointer-events:none}
+.ord{display:grid;gap:8px}
+.ord .opt b{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px}
+.ord .opt.sel b{background:var(--slate);color:var(--card);border-color:var(--slate)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.main{border:0;background:var(--berry);color:light-dark(#fff,#1a0f14);border-radius:14px;min-height:50px;padding:10px 26px;font-weight:700;font-size:17px}
+.w .main{background:var(--teal);color:light-dark(#fff,#08201d)}
+.main:disabled{opacity:.35;cursor:default}
+.sec{border:2px solid var(--line);background:var(--card);border-radius:14px;min-height:50px;padding:10px 20px;font-weight:600}
+.good{border-color:var(--ok)!important;background:var(--okbg)!important;color:var(--ink)!important}
+.bad{border-color:var(--no)!important;background:var(--nobg)!important;color:var(--ink)!important}
+.fix{display:block;font-size:14px;font-weight:600;color:var(--ok);width:100%}
+.fb{margin-top:18px;border-radius:18px;padding:16px 18px;border:2px solid}
+.fb.y{border-color:var(--ok);background:var(--okbg)}
+.fb.n{border-color:var(--no);background:var(--nobg)}
+.fb h3{margin:0 0 4px;font-size:19px}
+.fb p{margin:4px 0 0}
+.done{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center}
+.done .bottle{width:clamp(80px,14vw,130px)}
+.big{font-size:clamp(44px,8vw,72px);font-weight:300;line-height:1;margin:6px 0}
+.note{font-size:14px;color:var(--soft);margin-top:26px}
+@media(max-width:620px){.circles{grid-template-columns:minmax(0,1fr);justify-items:center}.ring{max-width:190px}.done{grid-template-columns:minmax(0,1fr)}.panel{border-radius:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="tab"><b>WAH</b>12 – Nahrungsauswahl</div>
+  <h1>Nahrung und Wasser</h1>
+  <p class="lead" id="lead">Was braucht dein Körper, wovon hängt dein Bedarf ab und welche Getränke löschen den Durst gut? Übe den Stoff aus dem WAH-Buch, Seiten 132–135.</p>
+</header>
+<main id="app"></main>
+<p class="note">Diese App speichert nichts, braucht kein Konto und sendet keine Daten ins Internet. Dein Ergebnis siehst nur du.</p>
+</div>
+
+<script>
+{
+const Q=[
+// ---------- Kapitel 1: Nahrungsbedarf ----------
+{id:'n1',t:'n',type:'sort',q:'Ordne jede Aussage richtig zu.',buckets:[['1','Dafür braucht unser Körper Nahrung.'],['2','Davon hängt ab, wie viel und welche Nahrung wir brauchen.']],
+ items:[['Wachsen',0],['Körperzellen aufbauen und erneuern',0],['Denken und sich konzentrieren',0],['Alter',1],['Geschlecht',1],['Klima: Hitze oder Kälte',1]],
+ ex:'Nahrung brauchen wir für Wachstum und Erhalt des Körpers, für die Vorgänge im Körper und für körperliche und geistige Tätigkeiten. Alter, Geschlecht und Klima beeinflussen den individuellen Bedarf.'},
+{id:'n2',t:'n',type:'sort',q:'Ordne jede Aussage richtig zu.',buckets:[['1','Dafür braucht unser Körper Nahrung.'],['2','Davon hängt ab, wie viel und welche Nahrung wir brauchen.']],
+ items:[['Atmen und den Herzschlag aufrechterhalten',0],['Die Muskeln bewegen, z. B. beim Sport',0],['Körpergrösse',1],['Gesundheitszustand',1],['Einnahme von Medikamenten',1],['Wie viel und wie intensiv wir uns bewegen',1]],
+ ex:'Atmen, Herzschlag und Muskelbewegung sind Vorgänge und Tätigkeiten, für die wir Nahrung brauchen. Grösse, Gesundheitszustand, Medikamente und körperliche Aktivität beeinflussen den Bedarf.'},
+{id:'n3',t:'n',type:'mc',q:'Womit versorgen wir unseren Körper durch die Nahrung?',o:['Mit Flüssigkeit, Nährstoffen und Energie','Mit Sauerstoff, Wasser und Wärme','Nur mit Energie','Mit Vitaminen, Zucker und Koffein'],
+ ex:'Laut Buch versorgen wir den Körper mit Flüssigkeit, Nährstoffen und Energie.'},
+{id:'n4',t:'n',type:'mc',q:'Was ist das Ziel einer gesundheitsunterstützenden Ernährung?',o:['Ein ausgeglichenes Verhältnis zwischen der Nahrung, die wir zuführen, und der Nahrung, die wir benötigen','Möglichst wenig Energie aufnehmen','Möglichst viele Proteine essen','Jeden Tag genau dasselbe essen'],
+ ex:'Bedarf und Zufuhr sollen aufeinander abgestimmt sein. Zu viel ist genauso wenig ausgeglichen wie zu wenig.'},
+{id:'n5',t:'n',type:'multi',q:'Welche drei Bilanzen sollen bei einer gesundheitsunterstützenden Ernährung ausgeglichen sein?',o:[['Flüssigkeitsbilanz',1],['Nährstoffbilanz',1],['Energiebilanz',1],['Vitaminbilanz',0],['Zuckerbilanz',0]],
+ ex:'Die Flüssigkeits-, Nährstoff- und Energiebilanz sollen ausgeglichen sein.'},
+{id:'n6',t:'n',type:'match',q:'Welcher Inhaltsstoff passt zu welcher Beschreibung? Jeder Begriff kommt einmal vor.',
+ rows:[['Hauptbestandteil unseres Körpers','Wasser'],['Wichtig für den Aufbau und Erhalt der Muskeln','Proteine'],['Dazu gehört Kalzium in den Knochen','Mineralstoffe'],['Dienen dem Körper als Energiespeicher','Fette'],['Dazu gehören Stärke und Zucker; liefern Energie','Kohlenhydrate']],extra:[],
+ ex:'Wasser ist der Hauptbestandteil, Proteine bauen Muskeln auf, Kalzium ist ein Mineralstoff, Fette speichern Energie, Kohlenhydrate (Stärke, Zucker) liefern Energie.'},
+{id:'n7',t:'n',type:'mc',q:'Welcher Stoff hat den kleinsten Anteil an der Zusammensetzung unseres Körpers?',o:['Kohlenhydrate','Mineralstoffe','Fett','Proteine'],
+ ex:'Kohlenhydrate machen nur etwa 1 % aus. Mineralstoffe 4–5 %, Fett 10–20 %, Proteine etwa 20 %.'},
+{id:'n8',t:'n',type:'order',q:'Bringe die Bestandteile des Körpers in die richtige Reihenfolge: vom grössten zum kleinsten Anteil.',items:['Wasser','Proteine (Eiweiss)','Fett','Mineralstoffe','Kohlenhydrate'],
+ ex:'Wasser 50–65 %, Proteine etwa 20 %, Fett 10–20 %, Mineralstoffe 4–5 %, Kohlenhydrate etwa 1 %.'},
+{id:'n9',t:'n',type:'mc',q:'Wie viel Prozent unseres Körpers bestehen ungefähr aus Proteinen?',o:['Etwa 20 %','Etwa 1 %','Etwa 4–5 %','Etwa 50–65 %'],
+ ex:'Proteine machen etwa 20 % aus. 50–65 % ist Wasser, 4–5 % sind Mineralstoffe, 1 % Kohlenhydrate.'},
+{id:'n10',t:'n',type:'sort',q:'Liefert dieser Inhaltsstoff Energie?',buckets:[['Ja','Liefert Energie'],['Nein','Liefert keine Energie']],
+ items:[['Kohlenhydrate',0],['Fett',0],['Proteine',0],['Wasser',1],['Vitamine',1],['Mineralstoffe',1]],
+ ex:'Kohlenhydrate, Fett und Proteine liefern Energie. Wasser, Vitamine und Mineralstoffe liefern keine Energie, sind aber trotzdem lebenswichtig.'},
+{id:'n11',t:'n',type:'mc',q:'Lena (14) und ihre Grossmutter (72) sind gleich gross und gleich schwer. Weshalb braucht Lena trotzdem mehr Energie?',o:['Lena wächst noch und ist meist körperlich aktiver','Jugendliche verdauen die Nahrung schlechter','Ältere Menschen brauchen keine Nährstoffe mehr','Weil Lena mehr trinkt'],
+ ex:'Das Lebensalter beeinflusst den Bedarf: Jugendliche brauchen zusätzlich Nahrung für das Wachstum. Auch die körperliche Aktivität spielt eine Rolle.'},
+{id:'n12',t:'n',type:'mc',q:'Weshalb reicht es nicht, immer nur dasselbe Lebensmittel zu essen?',o:['Kein Lebensmittel enthält alle Inhaltsstoffe in der richtigen Menge','Weil man sonst zu viel Wasser aufnimmt','Weil sich der Magen sonst daran gewöhnt','Weil Lebensmittel sonst schneller verderben'],
+ ex:'Jedes Lebensmittel liefert andere Inhaltsstoffe. Erst die Abwechslung aus verschiedenen Nahrungsmittelgruppen deckt den Bedarf.'},
+{id:'n13',t:'n',type:'mc',q:'Was passiert mit der Nahrung bei der Verdauung?',o:['Sie wird in ihre einzelnen Bestandteile zerlegt','Sie wird unverändert ins Blut aufgenommen','Sie wird vollständig in Wasser umgewandelt','Sie wird im Magen gelagert, bis man sie braucht'],
+ ex:'Die Verdauung zerlegt die Nahrung. Die verwertbaren Stoffe werden umgebaut, in den Körper eingebaut oder wieder abgebaut.'},
+{id:'n14',t:'n',type:'mc',q:'Was macht der Körper mit Bestandteilen der Nahrung, die er nicht verwerten kann?',o:['Er scheidet sie als Abfallprodukte aus','Er baut sie in die Muskeln ein','Er wandelt sie in Vitamine um','Er speichert sie in den Knochen'],
+ ex:'Unverwertbare Abfallprodukte scheidet der Körper aus.'},
+{id:'n15',t:'n',type:'mc',q:'Weshalb können Medikamente den Nahrungsbedarf beeinflussen?',o:['Sie können beeinflussen, wie der Körper Nährstoffe aufnimmt oder verwendet','Sie ersetzen eine Mahlzeit','Sie liefern sehr viel Energie','Sie haben keinen Einfluss auf den Bedarf'],
+ ex:'Bestimmte Medikamente verändern, wie der Körper Nährstoffe aufnimmt oder verwendet.'},
+{id:'n16',t:'n',type:'multi',q:'Wer hat an diesem Tag voraussichtlich einen höheren Nahrungsbedarf als sonst?',o:[['Ein Maurer, der den ganzen Tag schwer arbeitet',1],['Ein Velofahrer auf einer langen Tour',1],['Eine Jugendliche in einer starken Wachstumsphase',1],['Jemand, der den ganzen Tag ruhig auf dem Sofa liegt',0]],
+ ex:'Körperliche Aktivität und Wachstum erhöhen den Bedarf. Wer sich wenig bewegt, braucht weniger.'},
+{id:'n17',t:'n',type:'sort',q:'Stimmt die Aussage oder nicht?',buckets:[['Stimmt',''],['Falsch','']],
+ items:[['Der Nahrungsbedarf ist bei allen Menschen gleich.',1],['Auch Fette und Proteine können Energie liefern.',0],['Kohlenhydrate machen den grössten Teil unseres Körpers aus.',1],['Kalzium gehört zu den Mineralstoffen.',0],['Zu den Kohlenhydraten gehören Stärke und Zucker.',0]],
+ ex:'Der Bedarf ist individuell sehr unterschiedlich. Den grössten Teil des Körpers macht Wasser aus, nicht Kohlenhydrate (nur etwa 1 %).'},
+{id:'n18',t:'n',type:'mc',q:'Nahrung braucht man auch für geistige Tätigkeiten. Welches Beispiel ist eine geistige Tätigkeit?',o:['Für eine Prüfung lernen','Joggen','Treppen steigen','Einen Teig kneten'],
+ ex:'Denken und sich konzentrieren brauchen ebenfalls Energie. Das Gehirn ist ein grosser Energieverbraucher.'},
+{id:'n19',t:'n',type:'mc',q:'Leo isst jeden Tag nur Käse. Was stimmt?',o:['Käse liefert z. B. Proteine, Fett und Kalzium, aber kaum Nahrungsfasern und Vitamin C – die Ernährung ist nicht ausgewogen','Käse enthält alle nötigen Inhaltsstoffe','Käse liefert keine Energie','Das ist ausgewogen, weil Käse ein Milchprodukt ist'],
+ ex:'Ein einzelnes Lebensmittel deckt nie alle Inhaltsstoffe ab. Leo bräuchte z. B. Gemüse, Früchte und Getreideprodukte.'},
+
+// ---------- Kapitel 2: Wasser ----------
+{id:'w1',t:'w',type:'gap',q:'Fülle die Lücken. Achtung: Ein Wort ist zu viel.',
+ parts:['Wasser ist ein wichtiger ',0,' unseres Körpers. Mit den Körperflüssigkeiten werden gelöste Stoffe durch den Körper ',1,'. Durch Schwitzen kann der Körper überschüssige Wärme abgeben. Rund ',2,' unseres Körpers bestehen aus Wasser. Wir sollten ',3,' über den Tag verteilt trinken.'],
+ words:['Baustoff','transportiert','60 %','regelmässig'],extra:['20 %'],
+ ex:'Wasser ist Baustoff, Lösungs- und Transportmittel und Temperaturregulator. Rund 60 % des Körpers sind Wasser.'},
+{id:'w2',t:'w',type:'multi',q:'Welche Aufgaben hat Wasser im menschlichen Körper?',o:[['Baustoff des Körpers',1],['Lösungs- und Transportmittel',1],['Temperaturregulator',1],['Energielieferant',0],['Energiespeicher',0]],
+ ex:'Wasser liefert keine Energie. Es ist Baustoff, löst und transportiert Stoffe und reguliert die Temperatur.'},
+{id:'w3',t:'w',type:'mc',q:'Wie gibt der Körper überschüssige Wärme ab?',o:['Durch Schwitzen über die Haut','Durch den Urin','Durch Zittern','Durch das Durstgefühl'],
+ ex:'Schweiss verdunstet auf der Haut und kühlt dabei den Körper.'},
+{id:'w4',t:'w',type:'mc',q:'Wie lange kann ein Mensch ungefähr ohne Flüssigkeit überleben?',o:['Etwa drei Tage','Etwa drei Stunden','Etwa drei Wochen','Etwa drei Monate'],
+ ex:'Ohne feste Nahrung kann man wochenlang leben, ohne Flüssigkeit nur etwa drei Tage.'},
+{id:'w5',t:'w',type:'mc',q:'Was bedeutet es, wenn du Durst hast?',o:['Deine Wasserbilanz ist bereits negativ','Deine Wasserbilanz ist ausgeglichen','Du hast zu viel getrunken','Dein Körper braucht Zucker'],
+ ex:'Ein Durstgefühl ist bereits Ausdruck einer negativen Wasserbilanz. Darum nicht erst bei Durst trinken.'},
+{id:'w6',t:'w',type:'mc',q:'Wie viel Flüssigkeit nimmt ein Erwachsener ohne starke körperliche Aktivität täglich insgesamt auf (Getränke und Nahrung)?',o:['Etwa 2,5 Liter','Etwa 0,5 Liter','Etwa 5 Liter','Etwa 8 Liter'],
+ ex:'Insgesamt etwa 2,5 l. Davon kommen etwa 1,5 l aus Getränken – als Orientierung gelten 1–2 l ungesüsste Getränke pro Tag.'},
+{id:'w7',t:'w',type:'match',q:'Zufuhr: Woher stammt die Flüssigkeit? Ordne die Mengen zu (pro Tag, Erwachsene ohne starke körperliche Aktivität).',
+ rows:[['Getränke (Flüssigkeit)','1,5 l'],['Nahrungsmittel','0,7 l'],['Nährstoffabbau','0,3 l']],extra:['2,5 l'],
+ ex:'1,5 l + 0,7 l + 0,3 l = 2,5 l Zufuhr.'},
+{id:'w8',t:'w',type:'match',q:'Ausscheidung: Wie viel Wasser gibt der Körper wo ab? Ordne die Mengen zu (pro Tag).',
+ rows:[['Nieren (Urin)','1,5 l'],['Haut (Schweiss)','0,5 l'],['Lunge (Atem)','0,4 l'],['Darm (Stuhl)','0,1 l']],extra:[],
+ ex:'1,5 l + 0,5 l + 0,4 l + 0,1 l = 2,5 l. Zufuhr und Ausscheidung sind ausgeglichen.'},
+{id:'w9',t:'w',type:'mc',q:'Über welches Organ scheidet der Körper am meisten Wasser aus?',o:['Über die Nieren','Über die Haut','Über die Lunge','Über den Darm'],
+ ex:'Über die Nieren (Urin) etwa 1,5 l pro Tag.'},
+{id:'w10',t:'w',type:'mc',q:'Der Körper verliert auch über die Lunge Wasser. Wie geschieht das?',o:['Mit der ausgeatmeten Luft','Mit dem Schweiss','Mit den Tränen','Gar nicht – die Lunge braucht nur Sauerstoff'],
+ ex:'Die ausgeatmete Luft enthält Wasserdampf: etwa 0,4 l pro Tag.'},
+{id:'w11',t:'w',type:'multi',q:'In welchen Situationen brauchst du mehr Flüssigkeit als sonst?',o:[['An einem heissen Sommertag',1],['Beim Fussballtraining',1],['Wenn du Fieber hast',1],['Beim Lesen in einem kühlen Zimmer',0],['Beim Schlafen',0]],
+ ex:'Bei Hitze, Sport oder Fieber verliert der Körper mehr Wasser, vor allem durch Schweiss.'},
+{id:'w12',t:'w',type:'mc',q:'Wie trinkst du im Schulalltag am besten?',o:['Regelmässig über den Tag verteilt, z. B. in jeder Pause ein paar Schlucke','Erst dann, wenn ich Durst habe','Am Abend alles auf einmal nachtrinken','Am Morgen zwei Liter auf einmal'],
+ ex:'Regelmässig trinken verhindert, dass die Wasserbilanz negativ wird. Eine Trinkflasche auf dem Pult hilft.'},
+{id:'w13',t:'w',type:'mc',q:'Was zeigt die Flüssigkeitsbilanz?',o:['Das Verhältnis zwischen der Flüssigkeit, die wir zuführen, und der Flüssigkeit, die der Körper abgibt','Wie viel Zucker in einem Getränk ist','Wie viel Energie ein Getränk liefert','Wie viel Wasser in einem Lebensmittel steckt'],
+ ex:'Zufuhr und Ausscheidung werden verglichen. Ausgeglichen heisst: gleich viel hinein wie hinaus.'},
+{id:'w14',t:'w',type:'mc',q:'Ein Tag, an dem du wenig getrunken hast. Wie reagiert der Körper?',o:['Er passt die Ausscheidung an und scheidet weniger Urin aus','Er scheidet mehr Urin aus','Er stellt das Schwitzen ganz ab','Er bildet neues Wasser aus Vitaminen'],
+ ex:'Der Organismus passt die Ausscheidung der Zufuhr an. Der Urin wird dann weniger und dunkler.'},
+{id:'w15',t:'w',type:'mc',q:'In der Flüssigkeitsbilanz stehen 0,3 l aus dem «Nährstoffabbau». Was ist damit gemeint?',o:['Beim Abbau von Nährstoffen im Körper entsteht Wasser','Wasser aus Suppen und Saucen','Wasser, das man beim Zähneputzen schluckt','Wasser aus dem Schweiss'],
+ ex:'Wenn der Körper Nährstoffe abbaut, entsteht dabei etwas Wasser. Wasser aus Suppen zählt zu den Nahrungsmitteln (0,7 l).'},
+{id:'w16',t:'w',type:'sort',q:'Wie gut eignet sich das Getränk als Durstlöscher?',buckets:[['Gut','Guter Durstlöscher'],['Selten','Eher selten trinken']],
+ items:[['Hahnenwasser',0],['Mineralwasser',0],['Ungesüsster Kräutertee',0],['Cola',1],['Fruchtnektar',1],['Erdbeer-Joghurt-Drink',1],['Aromatisiertes Wasser',1]],
+ ex:'Ideale Durstlöscher sind frei von Kalorien, Zucker, Zusatzstoffen, Säure und Koffein. Aromatisiertes Wasser ist meist gesüsst und enthält häufig künstliche Aromen.'},
+{id:'w17',t:'w',type:'mc',q:'Was unterscheidet einen Fruchtnektar von einem Fruchtsaft?',o:['Nektar ist mit Wasser verdünnt und mit Zucker gesüsst','Nektar besteht zu 100 % aus gepressten Früchten','Nektar enthält Milch','Es gibt keinen Unterschied'],
+ ex:'Säfte bestehen zu 100 % aus dem Saft gepresster Früchte. Nektare sind verdünnt und gezuckert.'},
+{id:'w18',t:'w',type:'mc',q:'Weshalb gilt Milch eher als Nahrungsmittel und nicht als Durstlöscher?',o:['Wegen ihres hohen Nährstoff- und Kaloriengehalts','Weil sie viel Koffein enthält','Weil sie keine Mineralstoffe enthält','Weil sie kalorienfrei ist'],
+ ex:'Milch ist nährstoffreich und liefert Energie, sie entspricht deshalb einem Nahrungsmittel.'},
+{id:'w19',t:'w',type:'mc',q:'Welche Aussage über Hahnenwasser in der Schweiz stimmt?',o:['Es gibt kaum Qualitätsunterschiede zu Mineralwasser','Es enthält keine Mineralstoffe','Es enthält Kalorien','Man muss es vor dem Trinken abkochen'],
+ ex:'Hahnen- und Mineralwasser sind kalorienfrei, enthalten wichtige Mineralstoffe und unterscheiden sich in der Schweiz kaum in der Qualität.'},
+{id:'w20',t:'w',type:'multi',q:'Welche Eigenschaften hat ein ideales Getränk?',o:[['Frei von Kalorien',1],['Frei von Zucker',1],['Ohne zahnschädigende Säure',1],['Ohne Zusatzstoffe',1],['Mit Koffein für mehr Konzentration',0],['Mit viel Fruchtzucker',0]],
+ ex:'Ideale Getränke sind frei von Kalorien, Zucker, Zusatzstoffen, zahnschädigender Säure und anregendem Koffein.'},
+{id:'w21',t:'w',type:'mc',q:'Kaffee und Schwarztee ohne Zucker und Milch sind kalorienfrei. Weshalb sind sie trotzdem keine idealen Durstlöscher?',o:['Sie enthalten anregendes Koffein','Sie enthalten viel Zucker','Sie enthalten viel Fett','Sie enthalten kein Wasser'],
+ ex:'Koffein wirkt anregend. Ein ideales Getränk enthält kein Koffein.'},
+{id:'w22',t:'w',type:'mc',q:'Nährwerttabelle (TB 135): Welches Getränk enthält pro 100 ml am meisten Zucker?',o:['Erdbeer-Joghurt-Drink','Cola','Orangensaft','Milch, teilentrahmt'],
+ ex:'Erdbeer-Joghurt-Drink: 13 g, Cola: 10,6 g, Orangensaft: 9 g, Milch: 4,7 g pro 100 ml.'},
+{id:'w23',t:'w',type:'mc',q:'Aromatisiertes Wasser enthält 3,5 g Zucker pro 100 ml. Wie viel Zucker steckt in einer Flasche mit 5 dl?',o:['17,5 g','3,5 g','35 g','7 g'],
+ ex:'5 dl = 500 ml = 5 × 100 ml. 5 × 3,5 g = 17,5 g – das sind gut 4 Würfelzucker (1 Würfel ≈ 4 g).'},
+{id:'w24',t:'w',type:'mc',q:'Cola enthält 10,6 g Zucker pro 100 ml. Wie viel Zucker trinkst du mit einem Glas von 3 dl?',o:['Etwa 32 g','Etwa 10 g','Etwa 3 g','Etwa 106 g'],
+ ex:'3 dl = 300 ml. 3 × 10,6 g = 31,8 g – also etwa 8 Würfelzucker.'},
+{id:'w25',t:'w',type:'mc',q:'Nährwerttabelle (TB 135): Welches Getränk liefert pro 100 ml am meisten Protein?',o:['Milch, teilentrahmt','Erdbeer-Joghurt-Drink','Orangensaft','Cola'],
+ ex:'Milch: 3,2 g, Erdbeer-Joghurt-Drink: 2,5 g, Orangensaft: 0,5 g, Cola: 0 g.'},
+{id:'w26',t:'w',type:'mc',q:'Eistee Light ist mit Süssungsmitteln gesüsst. Was stimmt laut Tabelle?',o:['Er hat weniger Kalorien als Cola, enthält aber trotzdem 4 g Zucker pro 100 ml','Er ist kalorienfrei wie Wasser','Er hat mehr Kalorien als Cola','Er enthält keine Süssstoffe'],
+ ex:'Eistee Light: 16 kcal und 4 g Zucker, Cola: 42 kcal pro 100 ml. «Light» heisst kalorienreduziert, nicht kalorienfrei.'},
+{id:'w27',t:'w',type:'mc',q:'Nährwerttabelle (TB 135): Welches Getränk hat den höchsten Wasseranteil?',o:['Aromatisiertes Wasser (96,5 g)','Eistee Light','Orangensaft','Cola'],
+ ex:'Aromatisiertes Wasser 96,5 g, Eistee Light 96 g, Orangensaft 90 g, Cola 89 g pro 100 ml.'},
+{id:'w28',t:'w',type:'mc',q:'Was stimmt für Smoothies?',o:['Sie sind nährstoffreich, aber kalorienhaltig','Sie sind kalorienfrei','Sie sind ideale Durstlöscher','Sie enthalten nie Früchte'],
+ ex:'Smoothies enthalten pürierte Früchte und/oder Gemüse, sind oft mit Saft verdünnt. Sie sind nährstoffreich und kalorienhaltig.'},
+{id:'w29',t:'w',type:'sort',q:'Ist das Getränk kalorienfrei oder kalorienhaltig?',buckets:[['Frei','Kalorienfrei'],['Haltig','Kalorienhaltig']],
+ items:[['Hahnenwasser',0],['Ungesüsster Früchtetee',0],['Kaffee ohne Zucker und Milch',0],['Orangensaft (100 %)',1],['Smoothie',1],['Aromatisiertes Wasser',1],['Milch',1]],
+ ex:'Orangensaft enthält natürlichen Fruchtzucker, aromatisiertes Wasser ist meist gesüsst. Milch und Smoothies liefern viel Energie.'},
+{id:'w30',t:'w',type:'mc',q:'In welchem Getränk ist oft zahnschädigende Säure enthalten?',o:['In Süssgetränken wie Cola','In Hahnenwasser','In ungesüsstem Kräutertee','In Milch'],
+ ex:'Süssgetränke mit Zucker enthalten oft Säure und Koffein.'},
+{id:'w31',t:'w',type:'mc',q:'Ein Orangensaft besteht zu 100 % aus Früchten, ohne Zuckerzusatz. Was stimmt trotzdem?',o:['Er enthält natürlichen Fruchtzucker und ist kalorienhaltig','Er ist kalorienfrei','Er ist ein idealer Durstlöscher','Er enthält Koffein'],
+ ex:'Fruchtsäfte enthalten natürlicherweise Fruchtzucker (Orangensaft: 9 g pro 100 ml) und sind kalorienhaltig.'},
+{id:'w32',t:'w',type:'mc',q:'Was sind Süssgetränke mit «diversen Süssungsmitteln»?',o:['Getränke mit weniger oder keinem Zucker, aber mit künstlichen Süssstoffen oder Zuckeraustauschstoffen','Getränke, die nur mit Honig gesüsst sind','Getränke ganz ohne Süsse','Getränke mit besonders viel Zucker'],
+ ex:'Sie enthalten Süssstoffe, Zuckeraustauschstoffe oder Zuckersorten mit stärkerer Süsskraft und sind kalorienreduziert.'}
+];
+const BY={};Q.forEach(q=>BY[q.id]=q);
+const TOP={n:'Nahrungsbedarf',w:'Wasser und Getränke'};
+const HINT={mc:'Wähle eine Antwort.',multi:'Wähle alle richtigen Antworten.',sort:'Ordne jede Zeile zu.',gap:'Tippe auf ein Wort, um es in die nächste freie Lücke zu setzen.',match:'Tippe auf eine Lücke und dann auf das passende Wort.',order:'Tippe die Begriffe in der richtigen Reihenfolge an.'};
+const N=12;
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let S={scr:'start',topic:null,ids:[],i:0,ok:0,wrong:[],retry:false};
+let L={}; // local per-question state
+
+const bottle=(p,id)=>`<svg class="bottle" viewBox="0 0 60 130" role="img" aria-label="Trinkflasche ${Math.round(p*100)} Prozent gefüllt">
+<defs><clipPath id="c${id}"><path d="M18 30 Q18 22 24 20 L24 14 L36 14 L36 20 Q42 22 42 30 L46 40 Q50 46 50 56 L50 118 Q50 126 42 126 L18 126 Q10 126 10 118 L10 56 Q10 46 14 40 Z"/></clipPath></defs>
+<rect x="21" y="2" width="18" height="12" rx="3" fill="var(--blue)"/>
+<g clip-path="url(#c${id})"><rect x="0" y="0" width="60" height="130" style="fill:light-dark(#eef6fb,#1e2a34)"/>
+<rect x="0" y="${126-112*p}" width="60" height="130" fill="var(--blue)" opacity=".85" style="transition:y .5s"/>
+<rect x="15" y="50" width="5" height="66" rx="2.5" fill="#fff" opacity=".35"/></g>
+<path d="M18 30 Q18 22 24 20 L24 14 L36 14 L36 20 Q42 22 42 30 L46 40 Q50 46 50 56 L50 118 Q50 126 42 126 L18 126 Q10 126 10 118 L10 56 Q10 46 14 40 Z" fill="none" stroke="var(--line)" stroke-width="2.5"/></svg>`;
+const drop='<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2 C26 14 36 24 36 34 A16 16 0 0 1 4 34 C4 24 14 14 20 2Z" fill="currentColor" opacity=".9"/></svg>';
+const plate='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="currentColor" opacity=".6"/></svg>';
+const mix='<svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="16" cy="22" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M34 4 C37 10 42 15 42 21 A8 8 0 0 1 26 21 C26 15 31 10 34 4Z" fill="currentColor"/></svg>';
+
+function save(){window.claude?.hot?.snapshot?.(()=>({...S}))}
+
+function home(){
+  S={scr:'start',topic:null,ids:[],i:0,ok:0,wrong:[],retry:false};save();
+  app.innerHTML=`<section class="panel">
+  <h2>Wähle ein Thema</h2>
+  <p class="hint">Jede Runde hat ${N} Aufgaben in zufälliger Reihenfolge. Nach jeder Aufgabe siehst du sofort, ob du richtig liegst.</p>
+  <div class="circles">
+   <button class="topic" data-go="n"><span class="ring"><span class="disc d1">${plate}Nahrungs&shy;bedarf</span></span><small>Kapitel 1 · TB 132–133</small></button>
+   <button class="topic" data-go="w"><span class="ring"><span class="disc d2">${drop}Wasser und Getränke</span></span><small>Kapitel 2 · TB 134–135</small></button>
+   <button class="topic" data-go="m"><span class="ring"><span class="disc d3">${mix}Alles gemischt</span></span><small>Kapitel 1 und 2</small></button>
+  </div>
+  </section>`;
+}
+
+function begin(topic){
+  let ids;
+  const pick=(t,k)=>shuf(Q.filter(q=>q.t===t)).slice(0,k).map(q=>q.id);
+  if(topic==='m')ids=shuf([...pick('n',6),...pick('w',6)]);
+  else ids=pick(topic,N);
+  S={scr:'q',topic,ids,i:0,ok:0,wrong:[],retry:false};
+  show();
+}
+
+function show(){
+  if(S.i>=S.ids.length)return end();
+  save();
+  const q=BY[S.ids[S.i]];
+  L={q,done:false,sel:new Set(),sort:{},blanks:[],act:null,ord:[]};
+  const p=S.ok/S.ids.length;
+  let body='';
+  if(q.type==='mc'||q.type==='multi'){
+    const o=q.type==='mc'?q.o.map((t,i)=>[t,i===0?1:0]):q.o;
+    L.opts=shuf(o);
+    body=`<div class="opts ${q.type}">${L.opts.map((x,i)=>`<button class="opt" data-o="${i}"><i></i><span>${esc(x[0])}</span></button>`).join('')}</div>`;
+  }else if(q.type==='sort'){
+    L.items=shuf(q.items);
+    const leg=q.buckets.some(b=>b[1])?`<div class="legend">${q.buckets.map(b=>`<div><b>${esc(b[0])}</b>${esc(b[1])}</div>`).join('')}</div>`:'';
+    body=leg+L.items.map((it,k)=>`<div class="srow" data-k="${k}"><span>${esc(it[0])}</span><div class="seg">${q.buckets.map((b,j)=>`<button data-sb="${j}" data-k="${k}" aria-label="${esc(it[0])}: ${esc(b[1]||b[0])}">${esc(b[0])}</button>`).join('')}</div></div>`).join('');
+  }else if(q.type==='gap'||q.type==='match'){
+    const ans=q.type==='gap'?q.words:q.rows.map(r=>r[1]);
+    L.chips=shuf([...ans,...(q.extra||[])]);
+    let n=0;const bl=a=>`<button class="blank" data-b="${n++}" data-ans="${esc(a)}" aria-label="Lücke"></button>`;
+    body=q.type==='gap'
+      ?`<div class="gaptext">${q.parts.map(x=>typeof x==='number'?bl(q.words[x]):esc(x)).join('')}</div>`
+      :q.rows.map(r=>`<div class="mrow"><span>${esc(r[0])}</span>${bl(r[1])}</div>`).join('');
+    body+=`<div class="bank">${L.chips.map((c,i)=>`<button class="chip" data-c="${i}">${esc(c)}</button>`).join('')}</div>`;
+  }else if(q.type==='order'){
+    L.items=shuf(q.items.map((t,i)=>[t,i]));
+    body=`<div class="ord">${L.items.map((x,k)=>`<button class="opt" data-r="${k}"><b></b><span>${esc(x[0])}</span></button>`).join('')}</div>
+    <div class="actions" style="margin-top:10px"><button class="sec" id="reset">Zurücksetzen</button></div>`;
+  }
+  app.innerHTML=`<section class="panel ${q.t}">
+   <div class="bar">${bottle(p,'q')}<div class="prog"><b>Aufgabe ${S.i+1} von ${S.ids.length}</b><span>${S.retry?'Wiederholung der falschen Aufgaben':'Richtig gelöst: '+S.ok}</span></div>
+<button class="tool" id="quit">Beenden</button></div>
+   <div class="card"><span class="tag">${TOP[q.t]}</span><p class="hint">${HINT[q.type]}</p><p class="q">${esc(q.q)}</p>
+   ${body}
+   <div id="fb"></div>
+   <div class="actions"><button class="main" id="check" disabled>Prüfen</button></div></div></section>`;
+  if(q.type==='match')activate(0);
+}
+
+function ready(){
+  const q=L.q;
+  if(q.type==='mc'||q.type==='multi')return L.sel.size>0;
+  if(q.type==='sort')return Object.keys(L.sort).length===L.items.length;
+  if(q.type==='gap'||q.type==='match')return [...app.querySelectorAll('.blank')].every(b=>b.dataset.v!==undefined);
+  if(q.type==='order')return L.ord.length===L.items.length;
+}
+const upd=()=>{document.getElementById('check').disabled=!ready()};
+
+function activate(i){
+  app.querySelectorAll('.blank').forEach(b=>b.classList.toggle('act',+b.dataset.b===i));L.act=i;
+}
+function fillChip(ci){
+  const bs=[...app.querySelectorAll('.blank')];
+  let b=bs.find(x=>+x.dataset.b===L.act&&x.dataset.v===undefined)||bs.find(x=>x.dataset.v===undefined);
+  if(!b)return;
+  const chip=app.querySelector(`.chip[data-c="${ci}"]`);
+  b.textContent=L.chips[ci];b.dataset.v=L.chips[ci];b.dataset.ci=ci;chip.classList.add('used');
+  const nx=bs.find(x=>x.dataset.v===undefined);activate(nx?+nx.dataset.b:null);
+}
+function clearBlank(b){
+  if(b.dataset.v===undefined){activate(+b.dataset.b);return}
+  app.querySelector(`.chip[data-c="${b.dataset.ci}"]`).classList.remove('used');
+  b.textContent='';delete b.dataset.v;delete b.dataset.ci;activate(+b.dataset.b);
+}
+function drawOrd(){
+  app.querySelectorAll('[data-r]').forEach(el=>{const k=+el.dataset.r,pos=L.ord.indexOf(k);el.classList.toggle('sel',pos>=0);el.querySelector('b').textContent=pos>=0?pos+1:''});
+}
+
+function check(){
+  const q=L.q;let good=true,sol='';
+  if(q.type==='mc'||q.type==='multi'){
+    app.querySelectorAll('[data-o]').forEach(el=>{const i=+el.dataset.o,c=L.opts[i][1]===1,s=L.sel.has(i);
+      if(c&&s)el.classList.add('good');else if(s&&!c){el.classList.add('bad');good=false}else if(c&&!s){el.classList.add('good');el.style.borderStyle='dashed';good=false}});
+    const right=L.opts.filter(x=>x[1]).map(x=>x[0]);
+    sol=(right.length>1?'Richtig sind: ':'Richtige Antwort: ')+right.join(' · ');
+  }else if(q.type==='sort'){
+    L.items.forEach((it,k)=>{const row=app.querySelector(`.srow[data-k="${k}"]`),ok=L.sort[k]===it[1];
+      row.classList.add(ok?'good':'bad');if(!ok){good=false;row.insertAdjacentHTML('beforeend',`<span class="fix">Richtig: ${esc(q.buckets[it[1]][1]||q.buckets[it[1]][0])}</span>`)}});
+  }else if(q.type==='gap'||q.type==='match'){
+    app.querySelectorAll('.blank').forEach(b=>{b.classList.remove('act');const ok=b.dataset.v===b.dataset.ans;b.classList.add(ok?'good':'bad');if(!ok){good=false;b.insertAdjacentHTML('afterend',` <span class="fix" style="display:inline;width:auto">→ ${esc(b.dataset.ans)}</span>`)}});
+  }else if(q.type==='order'){
+    L.ord.forEach((k,pos)=>{const el=app.querySelector(`[data-r="${k}"]`),ok=L.items[k][1]===pos;el.classList.add(ok?'good':'bad');if(!ok)good=false});
+    sol='Richtige Reihenfolge: '+q.items.join(' › ');
+    document.getElementById('reset').remove();
+  }
+  L.done=true;
+  if(good)S.ok++;else if(!S.wrong.includes(q.id))S.wrong.push(q.id);
+  save();
+  const praise=['Richtig!','Super, genau so!','Stimmt!','Sehr gut!'];
+  document.getElementById('fb').innerHTML=`<div class="fb ${good?'y':'n'}" role="status"><h3>${good?praise[Math.floor(Math.random()*praise.length)]:'Noch nicht ganz.'}</h3>${!good&&sol?`<p><b>${esc(sol)}</b></p>`:''}<p>${esc(q.ex)}</p></div>`;
+  const btn=document.getElementById('check');btn.textContent=S.i+1<S.ids.length?'Weiter':'Zum Ergebnis';btn.disabled=false;btn.id='next';
+  const bt=app.querySelector('.bar .bottle');bt.outerHTML=bottle(S.ok/S.ids.length,'q');
+  app.querySelectorAll('.card button:not(#next)').forEach(b=>{b.disabled=true;b.style.cursor='default'});
+  document.getElementById('next').focus();
+}
+
+function end(){
+  save();
+  const t=S.ids.length,ok=S.ok,p=ok/t;
+  const msg=p===1?'Alles richtig – du kennst den Stoff sehr gut!':p>=.75?'Sehr gut! Schau dir die falschen Aufgaben nochmals an.':p>=.5?'Gut gemacht! Mit etwas Üben klappt es noch besser.':'Lies die Seiten im Buch nochmals und probiere es dann wieder.';
+  app.innerHTML=`<section class="panel ${S.topic==='w'?'w':''}"><div class="done">${bottle(p,'e')}
+   <div><h2>${S.retry?'Wiederholung geschafft':'Runde geschafft'}</h2><p class="big">${ok} von ${t}</p><p>Aufgaben ganz richtig gelöst. ${msg}</p>
+   <div class="actions">${S.wrong.length?`<button class="main" id="again">${S.wrong.length===1?'Falsche Aufgabe':'Die '+S.wrong.length+' falschen Aufgaben'} nochmals üben</button>`:''}
+   <button class="${S.wrong.length?'sec':'main'}" id="new">Neue Runde</button><button class="sec" id="home">Anderes Thema</button></div></div></div></section>`;
+  S.scr='end';save();
+}
+
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go)return begin(t.dataset.go);
+  if(t.id==='quit')return home();
+  if(t.id==='next'){S.i++;return show()}
+  if(t.id==='check')return check();
+  if(t.id==='again'){S={scr:'q',topic:S.topic,ids:shuf(S.wrong),i:0,ok:0,wrong:[],retry:true};return show()}
+  if(t.id==='new')return begin(S.topic);
+  if(t.id==='home')return home();
+  if(L.done)return;
+  if(t.dataset.o!==undefined){
+    const i=+t.dataset.o;
+    if(L.q.type==='mc'){L.sel.clear();L.sel.add(i);app.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('sel',+x.dataset.o===i))}
+    else{L.sel.has(i)?L.sel.delete(i):L.sel.add(i);t.classList.toggle('sel')}
+  }
+  if(t.dataset.sb!==undefined){const k=+t.dataset.k,j=+t.dataset.sb;L.sort[k]=j;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===t))}
+  if(t.classList.contains('chip'))fillChip(+t.dataset.c);
+  if(t.classList.contains('blank'))clearBlank(t);
+  if(t.dataset.r!==undefined){const k=+t.dataset.r,pos=L.ord.indexOf(k);if(pos>=0)L.ord.splice(pos,1);else L.ord.push(k);drawOrd()}
+  if(t.id==='reset'){L.ord=[];drawOrd()}
+  upd();
+});
+
+function boot(d){
+  if(d&&d.scr==='q'&&Array.isArray(d.ids)&&d.ids.every(id=>BY[id])){S={...d};show()}
+  else if(d&&d.scr==='end'&&Array.isArray(d.ids)){S={...d};end()}
+  else home();
+}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>
